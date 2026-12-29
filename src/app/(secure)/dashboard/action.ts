@@ -44,7 +44,8 @@ export async function onCheckoutClicked(
   } catch (error: unknown) {
     console.error("Error creating checkout session", error);
     throw new Error(
-      "Failed to create checkout session. Please refresh and try again."
+      "Failed to create checkout session. Please refresh and try again.",
+      { cause: error }
     );
   }
   if (!session.url) {
@@ -65,7 +66,8 @@ export async function onManageSubscriptionClicked({
   } catch (error: unknown) {
     console.error("Error creating billing portal session", error);
     throw new Error(
-      "Failed to create billing portal session. Please refresh and try again."
+      "Failed to create billing portal session. Please refresh and try again.",
+      { cause: error }
     );
   }
   if (!session.url) {

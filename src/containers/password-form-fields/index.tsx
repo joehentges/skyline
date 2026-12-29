@@ -69,7 +69,7 @@ export function PasswordFormFields<
               {hasPasswordLength ? (
                 <CheckIcon className="h-4 w-4 text-emerald-500" />
               ) : (
-                <XIcon className="h-4 w-4 text-destructive" />
+                <XIcon className="text-destructive h-4 w-4" />
               )}
               At least 8 characters long
             </FormDescription>
@@ -77,7 +77,7 @@ export function PasswordFormFields<
               {hasPasswordComplexity ? (
                 <CheckIcon className="h-4 w-4 text-emerald-500" />
               ) : (
-                <XIcon className="h-4 w-4 text-destructive" />
+                <XIcon className="text-destructive h-4 w-4" />
               )}
               Contains at least 3 of: uppercase, lowercase, numbers, special
               characters
@@ -86,7 +86,7 @@ export function PasswordFormFields<
               {isNotCommonPassword ? (
                 <CheckIcon className="h-4 w-4 text-emerald-500" />
               ) : (
-                <XIcon className="h-4 w-4 text-destructive" />
+                <XIcon className="text-destructive h-4 w-4" />
               )}
               Not a commonly used password
             </FormDescription>

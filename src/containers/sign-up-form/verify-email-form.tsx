@@ -47,27 +47,24 @@ export function VerifyEmailForm(props: VerifyEmailFormProps) {
     },
   });
 
-  const { execute, result, isPending, hasErrored } = useAction(
-    verifyEmailAction,
-    {
-      onError({ error }) {
-        toast.error("Something went wrong", {
-          description: error.serverError,
-        });
-      },
-      onSuccess({ data }) {
-        onVerifyEmailFormSubmit();
-        toast.success("Email verification!", {
-          description: (
-            <p>
-              We successfully verified your{" "}
-              <b className="font-bold">{data.email}</b> email address.
-            </p>
-          ),
-        });
-      },
-    }
-  );
+  const { execute, isPending, hasErrored } = useAction(verifyEmailAction, {
+    onError({ error }) {
+      toast.error("Something went wrong", {
+        description: error.serverError,
+      });
+    },
+    onSuccess({ data }) {
+      onVerifyEmailFormSubmit();
+      toast.success("Email verification!", {
+        description: (
+          <p>
+            We successfully verified your{" "}
+            <b className="font-bold">{data.email}</b> email address.
+          </p>
+        ),
+      });
+    },
+  });
 
   const {
     execute: executeResend,
@@ -123,15 +120,13 @@ export function VerifyEmailForm(props: VerifyEmailFormProps) {
         className="flex flex-col justify-center gap-y-5"
         onSubmit={form.handleSubmit(onSubmit)}
       >
-        <p className="text-center font-medium text-lg">Email verification</p>
+        <p className="text-center text-lg font-medium">Email verification</p>
 
         {(hasErrored || resendHasErrored) && (
           <Alert variant="destructive">
             <TerminalIcon className="h-4 w-4" />
             <AlertTitle>Uhoh, we couldn&apos;t continue</AlertTitle>
-            <AlertDescription>
-              {result.serverError || rseendResult.serverError}
-            </AlertDescription>
+            <AlertDescription>{rseendResult.serverError}</AlertDescription>
           </Alert>
         )}
 

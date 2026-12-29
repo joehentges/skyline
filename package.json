@@ -46,6 +46,7 @@
     "react-email": "6.11.23",
     "react-hook-form": "7.89.0",
     "resend": "6.12.4",
+    "server-only": "0.0.1",
     "sonner": "2.0.7",
     "stripe": "22.2.0",
     "tailwind-merge": "3.6.0",

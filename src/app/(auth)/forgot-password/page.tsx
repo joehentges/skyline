@@ -7,7 +7,7 @@ export default async function ForgotPasswordPage() {
     <div className="flex h-full flex-col justify-between space-y-8 px-4 py-8">
       <div className="space-y-8">
         <div className="space-y-3">
-          <h2 className="text-center font-bold text-2xl md:text-3xl">
+          <h2 className="text-center text-2xl font-bold md:text-3xl">
             Forgot Password?
           </h2>
           <p className="text-center text-base">

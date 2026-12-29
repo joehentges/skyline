@@ -14,7 +14,7 @@ export const Logo = React.forwardRef<
     {...props}
   >
     <CommandIcon />
-    <p className="font-header font-medium text-lg uppercase">
+    <p className="font-header text-lg font-medium uppercase">
       {siteConfig.name}
     </p>
   </div>

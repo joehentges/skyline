@@ -6,12 +6,12 @@ export default function MagicLinkErrorPage() {
   return (
     <div className="relative flex h-screen flex-col px-4 py-8">
       <Link href="/">
-        <p className="text-center font-bold text-3xl">
+        <p className="text-center text-3xl font-bold">
           upload<span className="text-primary">thing</span>
         </p>
       </Link>
       <div className="flex h-full flex-col items-center justify-center space-y-6">
-        <h2 className="text-center font-bold text-2xl md:text-3xl">
+        <h2 className="text-center text-2xl font-bold md:text-3xl">
           Expired Token
         </h2>
         <p className="text-center text-base">

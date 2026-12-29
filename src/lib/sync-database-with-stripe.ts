@@ -30,7 +30,7 @@ export async function syncDatabaseWithStripe(customerId: string) {
       throw new Error("User subscription not found");
     }
 
-    const subscription = subscriptions.data[0];
+    const [subscription] = subscriptions.data;
     const paymentMethod =
       typeof subscription.default_payment_method === "string"
         ? null

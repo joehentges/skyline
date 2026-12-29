@@ -9,14 +9,14 @@ function Progress({ className, value, ...props }: ComponentProps<typeof Root>) {
   return (
     <Root
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-primary/20",
+        "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full",
         className
       )}
       data-slot="progress"
       {...props}
     >
       <Indicator
-        className="h-full w-full flex-1 bg-primary transition-all"
+        className="bg-primary h-full w-full flex-1 transition-all"
         data-slot="progress-indicator"
         style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
       />

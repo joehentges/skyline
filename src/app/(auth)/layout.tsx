@@ -17,7 +17,7 @@ export default async function AuthLayout({
 
   return (
     <div className="flex">
-      <div className="hidden w-3/5 bg-muted-foreground/20 p-10 md:block">
+      <div className="bg-muted-foreground/20 hidden w-3/5 p-10 md:block">
         <Link className="inline-block" href="/">
           <Logo />
         </Link>

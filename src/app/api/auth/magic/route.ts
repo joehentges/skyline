@@ -1,5 +1,6 @@
 import { and, eq } from "drizzle-orm";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { AFTER_SIGN_IN_URL, SIGN_IN_URL } from "@/config";
 import { database } from "@/db";
 import { tokensTable, usersTable } from "@/db/schemas";

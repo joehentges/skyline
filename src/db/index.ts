@@ -1,4 +1,5 @@
-import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import { env } from "@/env";
@@ -44,7 +45,7 @@ if (env.NODE_ENV === "production") {
     pg = postgres(env.DATABASE_URL);
     globalForDb.database = drizzle(pg, { schema });
   }
-  database = globalForDb.database;
+  ({ database } = globalForDb as Required<GlobalWithDatabase>);
 }
 
 export { database, pg };

@@ -1,23 +1,14 @@
 "use client";
 
 import { Slot } from "@radix-ui/react-slot";
-import {
-  type ComponentPropsWithoutRef,
-  createContext,
-  type ElementRef,
-  forwardRef,
-  type HTMLAttributes,
-  useContext,
-  useId,
+import type {
+  ComponentPropsWithoutRef,
+  ElementRef,
+  HTMLAttributes,
 } from "react";
-import {
-  Controller,
-  type ControllerProps,
-  type FieldPath,
-  type FieldValues,
-  FormProvider,
-  useFormContext,
-} from "react-hook-form";
+import { createContext, forwardRef, useContext, useId } from "react";
+import type { ControllerProps, FieldPath, FieldValues } from "react-hook-form";
+import { Controller, FormProvider, useFormContext } from "react-hook-form";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
@@ -98,10 +89,11 @@ const FormLabel = forwardRef<
   const { error, formItemId } = useFormField();
 
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor links dynamically to the form control via formItemId
     <Label
       className={cn(
         error && "text-destructive",
-        required && 'after:ml-0.5 after:text-destructive after:content-["*"]',
+        required && 'after:text-destructive after:ml-0.5 after:content-["*"]',
         className
       )}
       htmlFor={formItemId}
@@ -141,7 +133,7 @@ const FormDescription = forwardRef<
 
   return (
     <p
-      className={cn("text-[0.8rem] text-muted-foreground", className)}
+      className={cn("text-muted-foreground text-[0.8rem]", className)}
       id={formDescriptionId}
       ref={ref}
       {...props}
@@ -163,7 +155,7 @@ const FormMessage = forwardRef<
 
   return (
     <p
-      className={cn("font-medium text-[0.8rem] text-destructive", className)}
+      className={cn("text-destructive text-[0.8rem] font-medium", className)}
       id={formMessageId}
       ref={ref}
       {...props}

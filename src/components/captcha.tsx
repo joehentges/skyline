@@ -32,7 +32,7 @@ export const Captcha = (props: CaptchaProps) => {
         siteKey={env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY || ""}
       />
 
-      {props?.validationerror && (
+      {props.validationerror && (
         <FormMessage className="mt-2 text-red-500">
           {props.validationerror}
         </FormMessage>

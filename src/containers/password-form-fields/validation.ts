@@ -1,9 +1,9 @@
 import z from "zod";
 
-const LOWERCASE_REGEX = /[a-z]/;
-const UPPERCASE_REGEX = /[A-Z]/;
-const DIGIT_REGEX = /\d/;
-const SPECIAL_CHAR_REGEX = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/;
+const LOWERCASE_REGEX = /[a-z]/u;
+const UPPERCASE_REGEX = /[A-Z]/u;
+const DIGIT_REGEX = /\d/u;
+const SPECIAL_CHAR_REGEX = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/u;
 
 export const commonlyUsedPasswords = [
   "Password!",

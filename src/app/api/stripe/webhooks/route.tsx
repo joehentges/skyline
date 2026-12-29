@@ -1,5 +1,6 @@
 import { headers as nextHeaders } from "next/headers";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/client/stripe";
 import { env } from "@/env";
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
 function processEvent(event: Stripe.Event) {
   if (allowedEvents.includes(event.type)) {
-    const { customer: customerId } = event?.data?.object as {
+    const { customer: customerId } = event.data.object as {
       customer: string;
     };
 

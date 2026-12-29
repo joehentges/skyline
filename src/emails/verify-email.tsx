@@ -28,30 +28,30 @@ export function VerifyEmail({ token }: { token: string }) {
       <Preview>Verify your Email</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
-          <Container className="mx-auto my-[40px] w-[465px] rounded border border-[#eaeaea] border-solid p-[20px]">
+          <Container className="mx-auto my-[40px] w-[465px] rounded border border-solid border-[#eaeaea] p-[20px]">
             <Section className="mt-[32px]">
-              <Text className="text-center font-bold text-3xl">
+              <Text className="text-center text-3xl font-bold">
                 {siteConfig.name}
               </Text>
             </Section>
 
             <Section className="mt-[32px] mb-[32px] text-center">
-              <Text className="mb-8 font-medium text-[14px] text-black leading-[24px]">
+              <Text className="mb-8 text-[14px] leading-[24px] font-medium text-black">
                 Enter the following code to verify your email address
               </Text>
 
-              <Text className="mb-8 font-medium text-[20px] text-black leading-[24px]">
+              <Text className="mb-8 text-[20px] leading-[24px] font-medium text-black">
                 {formattedToken}
               </Text>
 
-              <Text className="font-medium text-[12px] text-muted-foreground leading-[24px]">
+              <Text className="text-muted-foreground text-[12px] leading-[24px] font-medium">
                 If you did not request this email, please ignore it
               </Text>
             </Section>
 
-            <Hr className="mx-0 my-[26px] w-full border border-[#eaeaea] border-solid" />
+            <Hr className="mx-0 my-[26px] w-full border border-solid border-[#eaeaea]" />
 
-            <Text className="flex items-center justify-center text-[#666666] text-[12px] leading-[24px]">
+            <Text className="flex items-center justify-center text-[12px] leading-[24px] text-[#666666]">
               2025 {siteConfig.name}. All rights reserved.
             </Text>
           </Container>

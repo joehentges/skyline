@@ -3,52 +3,17 @@ import {
   encodeBase32LowerCaseNoPadding,
   encodeHexLowerCase,
 } from "@oslojs/encoding";
-import { eq } from "drizzle-orm";
 import { cookies as nextCookies } from "next/headers";
 import { AUTH_SESSION_TTL } from "@/config";
-import { database } from "@/db";
-import { type User, usersTable } from "@/db/schemas";
-
+import type { User } from "@/db/schemas";
+import { getUserFromDatabase } from "@/db/users";
+import type { CacheSession, CreateCacheSessionParams } from "./cache-session";
 import {
-  type CacheSession,
-  type CreateCacheSessionParams,
   createCacheSession,
   deleteCacheSession,
   getCacheSession,
   updateCacheSession,
 } from "./cache-session";
-
-export function getUserFromDatabase(userId: User["id"]) {
-  return database.query.usersTable.findFirst({
-    where: eq(usersTable.id, userId),
-    columns: {
-      id: true,
-      dateCreated: true,
-      dateUpdated: true,
-      email: true,
-      emailVerified: true,
-      firstName: true,
-      lastName: true,
-      avatar: true,
-    },
-    with: {
-      subscription: {
-        columns: {
-          id: true,
-          dateCreated: true,
-          dateUpdated: true,
-          customerId: true,
-          subscriptionId: true,
-          status: true,
-          currentPeriodEnd: true,
-          cancelAtPeriodEnd: true,
-          paymentMethodBrand: true,
-          paymentMethodLast4: true,
-        },
-      },
-    },
-  });
-}
 
 export async function createSession(
   token: string,

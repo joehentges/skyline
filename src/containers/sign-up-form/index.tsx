@@ -21,7 +21,7 @@ export function SignUpForm() {
 
   const [userData, setUserData] = useState<z.infer<typeof userFormSchema>>();
 
-  const { execute, result, isPending, hasErrored } = useAction(signUpAction, {
+  const { execute, isPending, hasErrored } = useAction(signUpAction, {
     onError({ error }) {
       toast.error("Something went wrong", {
         description: error.serverError,
@@ -94,7 +94,7 @@ export function SignUpForm() {
       )}
       {step === 2 && (
         <ReviewAndPasswordForm
-          errorMessage={result.serverError || formError}
+          errorMessage={formError}
           hasErrored={hasErrored || !!formError}
           isPending={isPending}
           onSubmit={onSubmit}

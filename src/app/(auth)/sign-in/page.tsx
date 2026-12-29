@@ -8,7 +8,7 @@ export default async function SignInPage() {
     <div className="flex h-full flex-col justify-between space-y-8 px-4 py-8">
       <div className="space-y-8">
         <div className="space-y-3">
-          <h2 className="text-center font-bold text-2xl md:text-3xl">
+          <h2 className="text-center text-2xl font-bold md:text-3xl">
             Welcome Back
           </h2>
           <p className="text-center text-base">
@@ -23,7 +23,7 @@ export default async function SignInPage() {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">
+          <span className="bg-background text-muted-foreground px-2">
             Or continue with
           </span>
         </div>

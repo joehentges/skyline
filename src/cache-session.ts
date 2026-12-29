@@ -2,10 +2,9 @@ import "server-only";
 
 import { and, eq } from "drizzle-orm";
 import { headers } from "next/headers";
-
-import { getUserFromDatabase } from "@/auth";
 import { database } from "@/db";
 import { sessionsTable } from "@/db/schemas";
+import { getUserFromDatabase } from "@/db/users";
 import { getIp } from "@/lib/get-ip";
 
 type CacheSessionUser = Exclude<
